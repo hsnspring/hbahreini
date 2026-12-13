@@ -12,6 +12,12 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div class="cosmic-scene" aria-hidden="true">
+    <canvas id="scene-main" class="scene-main"></canvas>
+    <canvas id="scene-bloom" class="scene-bloom"></canvas>
+    <div class="scene-vignette"></div>
+  </div>
+
   <a class="skip-link" href="#main-content" data-i18n="skipToContent">Zum Hauptinhalt springen</a>
 
   <header class="site-header" id="top">
@@ -502,6 +508,10 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
+  <!-- Dedicated Clean A4 Print / PDF CV (shown only when printing / saving as PDF) -->
+  <article class="print-cv" id="print-cv" aria-label="Druckversion Lebenslauf"></article>
+
+  <script src="cosmic-bg.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

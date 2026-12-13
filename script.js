@@ -462,6 +462,161 @@ function applyLanguage(lang) {
   });
 
   localStorage.setItem("cv-lang", lang);
+  renderPrintCv(lang);
+}
+
+// Build dedicated clean A4 Print / PDF CV synchronized with active language
+function renderPrintCv(lang) {
+  const container = document.getElementById("print-cv");
+  if (!container) return;
+  const d = translations[lang];
+
+  const jobs = [
+    {
+      date: d.exp0Date,
+      role: d.exp0Role,
+      org: d.exp0Org,
+      bullets: [d.exp0B1, d.exp0B2, d.exp0B3]
+    },
+    {
+      date: "04.2025 – 09.2026",
+      role: d.exp1Role,
+      org: d.exp1Org,
+      bullets: [d.exp1B1, d.exp1B2]
+    },
+    {
+      date: "02.2023 – 04.2025",
+      role: d.exp2Role,
+      org: d.exp2Org,
+      bullets: [d.exp2B1, d.exp2B2, d.exp2B3, d.exp2B4]
+    },
+    {
+      date: "03.2022 – 01.2023",
+      role: d.exp3Role,
+      org: d.exp3Org,
+      bullets: []
+    },
+    {
+      date: "03.2018 – 02.2022",
+      role: d.exp4Role,
+      org: d.exp4Org,
+      bullets: [d.exp4B1, d.exp4B2]
+    },
+    {
+      date: "03.2015 – 01.2018",
+      role: d.exp5Role,
+      org: d.exp5Org,
+      bullets: [d.exp5B1, d.exp5B2]
+    },
+    {
+      date: "07.2010 – 03.2015",
+      role: d.exp6Role,
+      org: d.exp6Org,
+      bullets: [d.exp6B1, d.exp6B2]
+    }
+  ];
+
+  const jobsHtml = jobs
+    .map(
+      (j) => `
+      <div class="pcv-row">
+        <div class="pcv-date" dir="ltr">${j.date}</div>
+        <div>
+          <p class="pcv-job-title">${j.role}</p>
+          <p class="pcv-job-org">${j.org}</p>
+          ${
+            j.bullets.length
+              ? `<ul class="pcv-bullets">${j.bullets.map((b) => `<li>${b}</li>`).join("")}</ul>`
+              : ""
+          }
+        </div>
+      </div>`
+    )
+    .join("");
+
+  container.innerHTML = `
+    <header class="pcv-header">
+      <div>
+        <h1 class="pcv-name">Hassan Bahreini</h1>
+        <p class="pcv-role">${d.heroBadge}</p>
+      </div>
+      <div class="pcv-contact">
+        <div>Manthenstraße 24B, 40625 Düsseldorf</div>
+        <div dir="ltr">+49 162 3303103 · hsn.spring@gmail.com</div>
+        <div>${d.birthInfo} · ${d.licenseInfo}</div>
+      </div>
+    </header>
+
+    <p class="pcv-summary">${d.heroLead}</p>
+
+    <section class="pcv-section">
+      <h2 class="pcv-heading">${d.titleSkills}</h2>
+      <div class="pcv-skills-grid">
+        <div class="pcv-skill-row">
+          <strong>${d.skillCat1}</strong>
+          <span>${d.tFieldService}, ${d.tRollout}, ${d.tSupport}, ${d.tSla}, ${d.tTickets}, ${d.tTraining}</span>
+        </div>
+        <div class="pcv-skill-row">
+          <strong>${d.skillCat2}</strong>
+          <span>Windows Server, Microsoft 365, MCSA, Acronis Backup &amp; Recovery, ${d.tAvailability}, ${d.tInfra}</span>
+        </div>
+        <div class="pcv-skill-row">
+          <strong>${d.skillCat3}</strong>
+          <span>TCP/IP, Routing &amp; Switching, Firewalls, ${d.tNetAdmin}, ${d.tDiag}, ${d.tProactive}</span>
+        </div>
+        <div class="pcv-skill-row">
+          <strong>${d.skillCat4}</strong>
+          <span>Google Antigravity, ${d.tWebDev}, ${d.tWinApps}, WordPress, Adobe Photoshop &amp; Premiere Pro, Acrobat, Social-Media-Management</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="pcv-section">
+      <h2 class="pcv-heading">${d.titleExperience}</h2>
+      <div class="pcv-table">${jobsHtml}</div>
+    </section>
+
+    <section class="pcv-section">
+      <h2 class="pcv-heading">${d.titleEdu}</h2>
+      <div class="pcv-table">
+        <div class="pcv-row">
+          <div class="pcv-date" dir="ltr">09.2008 – 09.2011</div>
+          <div>
+            <p class="pcv-job-title">${d.eduDegree} — ${d.eduMajor}</p>
+            <p class="pcv-job-org">${d.eduSchool}</p>
+          </div>
+        </div>
+        <div class="pcv-row">
+          <div class="pcv-date">${d.certTitle}</div>
+          <div>
+            <p class="pcv-job-title" dir="ltr">Microsoft Certified Solutions Associate (MCSA)</p>
+            <p class="pcv-job-org">${d.qualDesc}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pcv-section pcv-two-col">
+      <div>
+        <h2 class="pcv-heading">${d.langTitle}</h2>
+        <p class="pcv-kv"><strong>${d.langFa}:</strong> ${d.lvlNative}</p>
+        <p class="pcv-kv"><strong>${d.langTrAz}:</strong> ${d.lvlFluent}</p>
+        <p class="pcv-kv"><strong>${d.langDe}:</strong> ${d.lvlVeryGood}</p>
+        <p class="pcv-kv"><strong>${d.langEn} &amp; ${d.langRu}:</strong> ${d.lvlGood}</p>
+        <p class="pcv-kv"><strong>${d.langUk}:</strong> ${d.lvlBasic}</p>
+      </div>
+      <div>
+        <h2 class="pcv-heading">${d.labelInterests}</h2>
+        <p class="pcv-kv">${d.int1}, ${d.int2}, ${d.int3}, ${d.int4}</p>
+        <p class="pcv-kv"><strong>${d.labelLicense}:</strong> ${d.valLicense}</p>
+      </div>
+    </section>
+
+    <footer class="pcv-footer">
+      <span>Hassan Bahreini</span>
+      <span>${d.footerLocation} · 2026</span>
+    </footer>
+  `;
 }
 
 // Language switcher
@@ -469,7 +624,7 @@ document.querySelectorAll(".lang-btn").forEach((btn) => {
   btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
 });
 
-// Theme toggle
+// Theme toggle (cosmic dark default, light optional)
 const themeToggle = document.getElementById("theme-toggle");
 const savedTheme = localStorage.getItem("cv-theme");
 if (savedTheme === "dark" || savedTheme === "light") {
@@ -477,10 +632,9 @@ if (savedTheme === "dark" || savedTheme === "light") {
 }
 
 themeToggle.addEventListener("click", () => {
-  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
   const current = document.documentElement.getAttribute("data-theme");
-  const isDark = current ? current === "dark" : prefersDark;
-  const next = isDark ? "light" : "dark";
+  const isLight = current === "light";
+  const next = isLight ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", next);
   localStorage.setItem("cv-theme", next);
 });
